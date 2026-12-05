@@ -3,6 +3,7 @@ import Renderer from "./components/Renderer";
 import TextExtraction from "./components/TextExtraction";
 
 import { createContext } from "react";
+import NavBar from "./components/NavBar";
 
 export const TextContext = createContext(null);
 
@@ -13,6 +14,7 @@ function App() {
 
   return (
     <>
+      <NavBar></NavBar>
       <main>
         <TextContext.Provider value={{ text, setText }}>
           <TextExtraction setState={setState} speed={speed} setSpeed={setSpeed}></TextExtraction>
