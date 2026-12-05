@@ -2,9 +2,10 @@ import { useContext, useRef } from "react";
 import { TextContext } from "../App";
 import { Button } from "./ui/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "./ui/field";
+import { Slider } from "./ui/slider";
 import { Textarea } from "./ui/textarea";
 
-export default function TextExtraction({ setState }) {
+export default function TextExtraction({ setState, speed, setSpeed }) {
   const textRef = useRef(null);
   const { setText } = useContext(TextContext);
 
@@ -32,6 +33,11 @@ export default function TextExtraction({ setState }) {
             <Input type={"file"}></Input>
           </Field> */}
         </FieldGroup>
+        <div className="flex justify-between">
+          <FieldLabel>Delay</FieldLabel>
+          {speed} ms
+        </div>
+        <Slider max={1000} step={50} value={speed} onValueChange={value => setSpeed(value)}></Slider>
         <Button size="lg" onClick={handleGetText}>
           Read
         </Button>
