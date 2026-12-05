@@ -4,7 +4,7 @@ import { Button } from "./ui/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "./ui/field";
 import { Textarea } from "./ui/textarea";
 
-export default function TextExtraction() {
+export default function TextExtraction({ setState }) {
   const textRef = useRef(null);
   const { setText } = useContext(TextContext);
 
@@ -13,7 +13,7 @@ export default function TextExtraction() {
     if (!textRef.current) return; // Guard against null ref
 
     setText(textRef.current.value);
-    console.log(textRef.current.value);
+    setState("play");
   };
 
   return (
