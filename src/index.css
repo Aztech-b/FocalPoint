@@ -133,4 +133,13 @@ html,
 body,
 #root {
   min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+}
+
+main {
+  width: 100%;
+  max-width: 1200px;
 }
