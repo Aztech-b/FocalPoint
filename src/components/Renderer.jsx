@@ -19,13 +19,16 @@ export default function Renderer({ str, speed }) {
     <div className="flex items-center justify-center w-full h-full">
       <div className="text-8xl">
         {words[currentWordIndex].split("").map((character, index) => {
-          if (index == words[currentWordIndex].length / 2) {
-            <span className="text-red-500">{character}</span>;
+          if (index == Math.floor((words[currentWordIndex].length - 1) / 2)) {
+            return (
+              <span key={index} className="text-red-500">
+                {character}
+              </span>
+            );
           } else {
-            <span>{character}</span>;
+            return <span key={index}>{character}</span>;
           }
         })}
-        <p>{words[currentWordIndex]}</p>
       </div>
     </div>
   );
