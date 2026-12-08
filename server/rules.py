@@ -17,17 +17,16 @@ def drop_toc_or_index_pages(max_numbered_ratio: float = 0.35):
 def drop_keyword_pages(keywords: set[str], edge_pct: float = 0.25):
     """Drops pages in the first/last edge_pct of the book matching section keywords."""
 
+    normalized_keywords = {kw.lower().strip() for kw in keywords}
+
     def _rule(page: PageData) -> bool:
         in_front = page.index < int(page.total_pages * edge_pct)
         in_back = page.index > int(page.total_pages * (1.0 - edge_pct))
         if not (in_front or in_back):
             return True
 
-        for block in page.blocks:
-            for line in block.lines:
-                if line.text.lower().strip() in keywords:
-                    return False
-        return True
+        page_text_lower = page.raw_text.lower()
+        return not any(kw in page_text_lower for kw in normalized_keywords)
 
     return _rule
 

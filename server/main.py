@@ -21,9 +21,7 @@ if __name__ == "__main__":
     extractor = BookExtractor(
         page_rules=[
             drop_toc_or_index_pages(max_numbered_ratio=0.35),
-            drop_keyword_pages(
-                {"contents", "table of contents", "references", "index"}
-            ),
+            drop_keyword_pages({"table of contents", "©", "ISBN:"}),
         ],
         block_rules=[
             drop_margins(top_pct=0.08, bottom_pct=0.08),
