@@ -62,7 +62,7 @@ export default function TextExtraction({ setState, speed, setSpeed }) {
           <FieldLabel>Delay</FieldLabel>
           {speed} ms
         </div>
-        <Slider max={1000} step={50} value={speed} onValueChange={value => setSpeed(value)}></Slider>
+        <Slider max={600} step={20} value={speed} onValueChange={value => setSpeed(value)}></Slider>
         <Button size="lg" onClick={handleGetText}>
           Read
         </Button>

@@ -10,7 +10,7 @@ export const TextContext = createContext(null);
 function App() {
   const [text, setText] = useState("");
   const [state, setState] = useState("pause");
-  const [speed, setSpeed] = useState(600);
+  const [speed, setSpeed] = useState(200);
 
   return (
     <>
