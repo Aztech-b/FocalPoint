@@ -17,12 +17,15 @@ app.post("/extract", upload.single("book"), (req, res) => {
 
   // Run: python3 extract.py <inputPdfPath> <outputTxtPath>
   // Note: If you use a virtual environment, point to './.venv/bin/python' instead of 'python3'
-  const pythonProcess = spawn("./.venv/bin/python", ["main.py", inputPdfPath, outputTxtPath]);
+  const pythonProcess = spawn("./.venv/bin/python", ["-u", "main.py", inputPdfPath, outputTxtPath], {
+    stdio: "inherit",
+  });
+  // const pythonProcess = spawn("./.venv/bin/python", ["main.py", inputPdfPath, outputTxtPath]);
 
   // Log any Python errors to the Node console
-  pythonProcess.stderr.on("data", data => {
-    console.error(`Python Error: ${data}`);
-  });
+  // pythonProcess.stderr.on("data", data => {
+  //   console.error(`Python Error: ${data}`);
+  // });
 
   // When Python finishes running:
   pythonProcess.on("close", code => {

@@ -42,7 +42,7 @@ def drop_margins(top_pct: float = 0.08, bottom_pct: float = 0.08):
     return _rule
 
 
-def drop_standalone_numbers(block: BlockData) -> bool:
+def drop_standalone_numbers(block: LineData) -> bool:
     return not bool(re.fullmatch(r"\d+", block.text.strip()))
 
 

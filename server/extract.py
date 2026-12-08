@@ -50,7 +50,6 @@ TextCleaner = Callable[[str], str]  # Transforms final text
 # 2. THE PURE EXTRACTOR ENGINE (Zero hardcoded rules)
 # ==========================================
 class BookExtractor:
-
     def __init__(
         self,
         page_rules: list[PageRule] | None = None,

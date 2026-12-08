@@ -27,10 +27,10 @@ if __name__ == "__main__":
         ],
         block_rules=[
             drop_margins(top_pct=0.08, bottom_pct=0.08),
-            drop_standalone_numbers,
         ],
         line_rules=[
             drop_large_fonts(max_diff=1.5),
+            drop_standalone_numbers,
             drop_all_caps,  # Comment out this single line to turn it off temporarily
         ],
         text_cleaners=[
