@@ -1,0 +1,25 @@
+{
+  "name": "focalpoint",
+  "private": true,
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "concurrently -n \"CLIENT,SERVER\" -c \"cyan,green\" \"npm --prefix client run dev\" \"npm --prefix server run dev\"",
+    "build": "npm --prefix client run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aztech-b/FocalPoint.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Aztech-b/FocalPoint/issues"
+  },
+  "homepage": "https://github.com/Aztech-b/FocalPoint#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

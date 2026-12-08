@@ -1,4 +1,4 @@
-import { extractPdfText } from "@/lib/extractPdfText";
+import { extractPdfText } from "@/client/lib/extractPdfText";
 import { useContext, useRef, useState } from "react";
 import { TextContext } from "../App";
 import { Button } from "./ui/button";
