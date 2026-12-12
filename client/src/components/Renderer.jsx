@@ -5,7 +5,8 @@ import { Button } from "./ui/button";
 /** @param {Object} param0
  * @param {string} param0.str
  * @param {string} param0.speed  */
-export default function Renderer({ str, speed, state, setState }) {
+export default function Renderer({ str, speed = 200 }) {
+  const [state, setState] = useState("play");
   const words = str.split(" ");
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
 
