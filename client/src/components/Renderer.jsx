@@ -6,7 +6,7 @@ import { Button } from "./ui/button";
  * @param {string} param0.str
  * @param {string} param0.speed  */
 export default function Renderer({ str, speed = 200 }) {
-  const [state, setState] = useState("play");
+  const [state, setState] = useState("pause");
   const words = str.split(" ");
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
 
@@ -29,7 +29,7 @@ export default function Renderer({ str, speed = 200 }) {
 
   return (
     <div className="flex items-center justify-center w-full h-full flex-col">
-      <div className="text-8xl aspect-video min-w-full flex items-center justify-center">
+      <div className="text-6xl aspect-video min-w-full flex items-center justify-center">
         {words[currentWordIndex].split("").map((character, index) => {
           if (index == Math.floor((words[currentWordIndex].length - 1) / 2)) {
             return (

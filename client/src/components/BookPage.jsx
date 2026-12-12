@@ -23,10 +23,10 @@ export default function BookPage() {
   }, [book.contentPath]);
 
   return (
-    <div className="pt-50">
-      <div className="h-102 grid grid-cols-2 gap-10">
+    <div className="pt-50 w-full">
+      <div className="h-102 grid grid-cols-[20%_1fr] gap-10">
         <span>
-          <img src={book.cover} alt="Book cover" className="w-full h-full aspect-2/3" />
+          <img src={book.cover} alt="Book cover" className="h-max aspect-2/3 border-e-red-200 border object-contain" />
         </span>
         <span>{book.title}</span>
       </div>
