@@ -2,7 +2,7 @@
   {
     "id": 1,
     "title": "Современный Человек",
-    "contentPath": "src/assets/booksContents/Современный_Человек.txt",
-    "cover": "src/assets/booksCovers/Современный_Человек.png"
+    "contentPath": "/src/assets/bookContents/Современный_Человек.txt",
+    "cover": "/src/assets/bookCovers/Современный_Человек.png"
   }
 ]

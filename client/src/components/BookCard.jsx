@@ -9,7 +9,7 @@ export default function BookCard({ title, img, id }) {
         <img
           src={img}
           alt="Book cover"
-          className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40 object-center"
+          className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40 object-[50%_25%]"
         />
         <CardHeader>
           <CardTitle className={"text-xl text-center"}>{title}</CardTitle>
