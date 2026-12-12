@@ -1,0 +1,8 @@
+[
+  {
+    "id": 1,
+    "title": "Современный Человек",
+    "contentPath": "src/assets/booksContents/Современный_Человек.txt",
+    "cover": "src/assets/booksCovers/Современный_Человек.png"
+  }
+]

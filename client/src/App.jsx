@@ -1,25 +1,16 @@
-import { useState } from "react";
-import Renderer from "./components/Renderer";
-import TextExtraction from "./components/TextExtraction";
-
-import { createContext } from "react";
 import NavBar from "./components/NavBar";
 
-export const TextContext = createContext(null);
+import books from "./assets/booksData.json";
+import BookCard from "./components/BookCard";
 
 function App() {
-  const [text, setText] = useState("");
-  const [state, setState] = useState("pause");
-  const [speed, setSpeed] = useState(200);
-
   return (
     <>
       <NavBar></NavBar>
       <main>
-        <TextContext.Provider value={{ text, setText }}>
-          <TextExtraction setState={setState} speed={speed} setSpeed={setSpeed}></TextExtraction>
-          <Renderer str={text} setState={setState} state={state} speed={speed} setSpeed={setSpeed}></Renderer>
-        </TextContext.Provider>
+        {books.map((book, index) => (
+          <BookCard title={book.title} img={book.cover} id={book.id} key={index}></BookCard>
+        ))}
       </main>
     </>
   );
