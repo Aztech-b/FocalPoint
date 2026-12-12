@@ -33,3 +33,6 @@ server/uploads/*
 
 # Environment variables
 .env
+
+# models from HuggingFace
+models/

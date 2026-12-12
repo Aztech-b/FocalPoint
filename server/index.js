@@ -5,8 +5,19 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
-const upload = multer({ dest: "uploads/" }); // Temporarily saves uploaded PDFs
+fs.mkdirSync("uploads", { recursive: true });
 
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "uploads/");
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase() || ".pdf";
+    cb(null, `${crypto.randomUUID()}${ext}`);
+  },
+});
+
+const upload = multer({ storage });
 app.post("/extract", upload.single("book"), (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: "No PDF uploaded" });
@@ -34,14 +45,14 @@ app.post("/extract", upload.single("book"), (req, res) => {
     }
 
     // Read the cleaned text file that Python generated
-    const cleanedText = fs.readFileSync(outputTxtPath, "utf-8");
+    const data = fs.readFileSync(outputTxtPath, "utf-8");
 
     // Clean up temporary files so your server hard drive doesn't fill up
     // fs.unlinkSync(inputPdfPath);
     // fs.unlinkSync(outputTxtPath);
 
     // Send the cleaned book text back to your frontend
-    res.json({ text: cleanedText });
+    res.json(data);
   });
 });
 
